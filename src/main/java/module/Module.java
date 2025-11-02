@@ -5,9 +5,6 @@ private ModuleName reference;
 private String name;
 private Integer numberHours;
 
-	public Module() {
-	}
-
     public Module(ModuleName reference, String name, Integer numberHours) {
         this.reference = reference;
         this.name = name;
@@ -28,10 +25,6 @@ private Integer numberHours;
                 ", numberHours=" + numberHours +
                 '}';
     }
-    
-    public void setReference(ModuleName reference) {
-		this.reference = reference;
-	}
 
     public ModuleName getReference() {
         return reference;

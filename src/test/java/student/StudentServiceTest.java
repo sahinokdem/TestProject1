@@ -1,23 +1,27 @@
 package student;
 
-import group.*;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import group.Group;
+import group.GroupName;
+import org.junit.Before;
+import org.junit.Test;
+
 import java.time.LocalDate;
+import java.util.List;
+import util.TestUtil;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.Assert.*;
 
-class StudentServiceTest {
+public class StudentServiceTest {
 
-    StudentService service;
+    private StudentService service;
 
-    @BeforeEach
-    void setup() {
+    @Before
+    public void setup() {
         service = new StudentService();
     }
 
     @Test
-    void saveStudent_shouldAddStudent() {
+    public void saveStudent_shouldAddStudent() {
         int studentId = 1;
         service.saveStudent(studentId, "Alice", LocalDate.of(2000, 1, 1), new Group(GroupName.MIAD));
 
@@ -26,27 +30,27 @@ class StudentServiceTest {
     }
 
     @Test
-    void saveStudent_nullParams_shouldThrowNPE() {
-        assertThrows(NullPointerException.class,
+    public void saveStudent_nullParams_shouldThrowNPE() {
+        TestUtil.expectThrows(NullPointerException.class,
                 () -> service.saveStudent(null, "A", LocalDate.now(), new Group(GroupName.MIAD)));
-        assertThrows(NullPointerException.class,
+        TestUtil.expectThrows(NullPointerException.class,
                 () -> service.saveStudent(1, null, LocalDate.now(), new Group(GroupName.MIAD)));
-        assertThrows(NullPointerException.class,
+        TestUtil.expectThrows(NullPointerException.class,
                 () -> service.saveStudent(1, "A", null, new Group(GroupName.MIAD)));
-        assertThrows(NullPointerException.class,
+        TestUtil.expectThrows(NullPointerException.class,
                 () -> service.saveStudent(1, "A", LocalDate.now(), null));
     }
 
     @Test
-    void saveStudent_duplicateId_shouldThrowIAE() {
+    public void saveStudent_duplicateId_shouldThrowIAE() {
         int id = 7;
         service.saveStudent(id, "X", LocalDate.of(2000, 1, 1), new Group(GroupName.MIAD));
-        assertThrows(IllegalArgumentException.class,
+        TestUtil.expectThrows(IllegalArgumentException.class,
                 () -> service.saveStudent(id, "Y", LocalDate.of(2001, 1, 1), new Group(GroupName.MSIR)));
     }
 
     @Test
-    void findById_shouldReturnCorrectStudent() {
+    public void findById_shouldReturnCorrectStudent() {
         int aliceId = 4;
         int bobId = 5;
         service.saveStudent(aliceId, "Alice", LocalDate.of(2000, 1, 1), new Group(GroupName.MIAD));
@@ -57,13 +61,13 @@ class StudentServiceTest {
     }
 
     @Test
-    void findById_invalid_shouldThrow() {
-        assertThrows(NullPointerException.class, () -> service.findById(null));
-        assertThrows(IllegalArgumentException.class, () -> service.findById(999)); // olmayan id
+    public void findById_invalid_shouldThrow() {
+    	TestUtil.expectThrows(NullPointerException.class, () -> service.findById(null));
+    	TestUtil.expectThrows(IllegalArgumentException.class, () -> service.findById(999)); 
     }
 
     @Test
-    void deleteStudent_shouldRemoveStudent() {
+    public void deleteStudent_shouldRemoveStudent() {
         int aliceId = 10;
         int bobId = 11;
         service.saveStudent(aliceId, "Alice", LocalDate.of(2000, 1, 1), new Group(GroupName.MIAD));
@@ -73,18 +77,18 @@ class StudentServiceTest {
 
         assertEquals(1, service.allStudents().size());
         assertTrue(service.findById(bobId).toString().contains("Bob"));
-        assertThrows(IllegalArgumentException.class, () -> service.findById(aliceId)); // silinmiş olmalı
+        TestUtil.expectThrows(IllegalArgumentException.class, () -> service.findById(aliceId));
     }
 
     @Test
-    void deleteStudent_invalid_shouldThrow() {
+    public void deleteStudent_invalid_shouldThrow() {
         service.saveStudent(41, "Alice", LocalDate.of(2000, 1, 1), new Group(GroupName.MIAD));
-        assertThrows(IllegalArgumentException.class, () -> service.deleteStudent(3));   // olmayan id
-        assertThrows(NullPointerException.class, () -> service.deleteStudent(null));    // null id
+        TestUtil.expectThrows(IllegalArgumentException.class, () -> service.deleteStudent(3));  
+        TestUtil.expectThrows(NullPointerException.class, () -> service.deleteStudent(null));    
     }
 
     @Test
-    void updateStudent_shouldModifyFields() {
+    public void updateStudent_shouldModifyFields() {
         int studentId = 1;
         service.saveStudent(studentId, "Alice", LocalDate.of(2000, 1, 1), new Group(GroupName.MIAD));
 
@@ -95,45 +99,45 @@ class StudentServiceTest {
         assertTrue(ts.contains("Alicia"));
         assertTrue(ts.contains("1999-12-30"));
     }
-    
+
     @Test
-    void updateStudent_not_changeGroup_shouldNotNotify() {
-    	int studentId = 1;
-		service.saveStudent(studentId, "Alice", LocalDate.of(2000, 1, 1), new Group(GroupName.MIAD));
+    public void updateStudent_not_changeGroup_shouldNotNotify() {
+        int studentId = 1;
+        service.saveStudent(studentId, "Alice", LocalDate.of(2000, 1, 1), new Group(GroupName.MIAD));
 
-		service.updateStudent(studentId, "Alicia", LocalDate.of(1999, 12, 30), new Group(GroupName.MIAD));
+        service.updateStudent(studentId, "Alicia", LocalDate.of(1999, 12, 30), new Group(GroupName.MIAD));
 
-		Student s = service.findById(studentId);
-		String ts = s.toString();
-		assertTrue(ts.contains("Alicia"));
-		assertTrue(ts.contains("1999-12-30"));
+        Student s = service.findById(studentId);
+        String ts = s.toString();
+        assertTrue(ts.contains("Alicia"));
+        assertTrue(ts.contains("1999-12-30"));
     }
 
     @Test
-    void updateStudent_invalid_shouldThrow() {
-        assertThrows(NullPointerException.class,
+    public void updateStudent_invalid_shouldThrow() {
+    	TestUtil.expectThrows(NullPointerException.class,
                 () -> service.updateStudent(null, "T", LocalDate.now(), new Group(GroupName.MIAD)));
-        assertThrows(NullPointerException.class,
+    	TestUtil.expectThrows(NullPointerException.class,
                 () -> service.updateStudent(1, null, LocalDate.now(), new Group(GroupName.MIAD)));
-        assertThrows(NullPointerException.class,
+    	TestUtil.expectThrows(NullPointerException.class,
                 () -> service.updateStudent(1, "T", null, new Group(GroupName.MIAD)));
-        assertThrows(NullPointerException.class,
+    	TestUtil.expectThrows(NullPointerException.class,
                 () -> service.updateStudent(1, "T", LocalDate.now(), null));
-        assertThrows(IllegalArgumentException.class,
-                () -> service.updateStudent(12345, "T", LocalDate.now(), new Group(GroupName.MIAD))); 
+    	TestUtil.expectThrows(IllegalArgumentException.class,
+                () -> service.updateStudent(12345, "T", LocalDate.now(), new Group(GroupName.MIAD)));
     }
 
     @Test
-    void allStudents_shouldReturnCopy_notBackingList() {
+    public void allStudents_shouldReturnCopy_notBackingList() {
         int aliceId = 20;
         int bobId = 21;
         service.saveStudent(aliceId, "Alice", LocalDate.of(2000, 1, 1), new Group(GroupName.MIAD));
         service.saveStudent(bobId, "Bob", LocalDate.of(2001, 1, 1), new Group(GroupName.MSIA));
 
-        var out = service.allStudents();
+        List<Student> out = service.allStudents();
         assertEquals(2, out.size());
 
         out.clear();
-        assertEquals(2, service.allStudents().size(), "allStudents() iç liste yerine kopya döndürmeli");
+        assertEquals(2, service.allStudents().size()); 
     }
 }

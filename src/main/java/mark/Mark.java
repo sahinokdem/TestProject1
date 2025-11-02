@@ -12,14 +12,32 @@ public class Mark {
         this.mark = mark;
         this.module = module;
     }
+    
+    public Mark(Mark original) {
+		this.student = original.student;
+		this.mark = original.mark;
+		this.module = original.module;
+	}
+    
+    public void setModule(Module module) {
+    			this.module = module;
+    }
 
     public Module getModule() {
         return module;
+    }
+    
+    public void setStudent(Student student) {
+    			this.student = student;
     }
 
     public Student getStudent() {
         return student;
     }
+    
+    public void setMark(Integer mark) {
+				this.mark = mark;
+	}
 
     public Integer getMark() {
         return mark;

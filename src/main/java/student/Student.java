@@ -8,9 +8,7 @@ public class Student {
     private String fullName;
     private LocalDate dateBirth;
     private Group group;
-
-    public Student() {
-	}
+    
 
     public Student(Integer id,String fullName, LocalDate dateBirth, Group group) {
         this.id=id;
@@ -24,10 +22,6 @@ public class Student {
 		this.fullName = original.fullName;
 		this.dateBirth = original.dateBirth;
 		this.group = original.group;
-	}
-    
-    public void setId(Integer id) {
-    	this.id = id;
     }
     
     public Integer getId() {

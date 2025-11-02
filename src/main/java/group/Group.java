@@ -2,15 +2,25 @@ package group;
 public class Group {
     private final GroupName reference;
     private Integer numberStudent;
+
+    
     public Group(GroupName reference) {
         this.reference = reference;
         numberStudent=0;
     }
+    
+    public Group(Group original) {
+    	this.reference = original.reference;
+		this.numberStudent = original.numberStudent;
+    }
 
     public void setNumberStudent(Integer numberStudent) {
-
-        this.numberStudent = numberStudent;
+    	this.numberStudent = numberStudent;
     }
+    
+    public Integer getNumberStudent() {
+		return numberStudent;
+	}
 
     @Override
     public String toString() {

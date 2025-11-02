@@ -1,11 +1,11 @@
 package demo;
 
-import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
+import org.junit.Test;
+import static org.junit.Assert.*;
 
-class SampleTest {
+public class SampleTest {
     @Test
-    void add_ok() {
+    public void add_ok() {
         int sum = 2 + 3;
         assertEquals(5, sum);
     }

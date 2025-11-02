@@ -2,78 +2,76 @@ package student;
 
 import group.Group;
 import group.GroupName;
-import org.junit.jupiter.api.Test;
+import org.junit.Test;
 
 import java.time.LocalDate;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.Assert.*;
 
-class StudentTest {
+public class StudentTest {
 
     @Test
-    void ctorParam_getters_toString() {
+    public void ctor_getters_toString() {
         Group g = new Group(GroupName.MIAD);
-        Student s = new Student(1, "Alice", LocalDate.of(2000, 1, 2), g);
+        LocalDate dob = LocalDate.of(2000, 1, 1);
 
-        assertEquals(1, s.getId());
-        assertEquals("Alice", s.getFullName());
-        assertEquals(LocalDate.of(2000, 1, 2), s.getDateBirth());
-        assertSame(g, s.getGroup());
+        Student st = new Student(1, "Alice", dob, g);
 
-        String t = s.toString();
-        assertTrue(t.contains("id=1"));
-        assertTrue(t.contains("fullName='Alice'"));
-        assertTrue(t.contains("dateBirth=2000-01-02"));
-        assertTrue(t.contains("group=" + g.toString()));
+        assertEquals(Integer.valueOf(1), st.getId());
+        assertEquals("Alice", st.getFullName());
+        assertEquals(dob, st.getDateBirth());
+        assertSame(g, st.getGroup());
+
+        String s = st.toString();
+        assertTrue(s.contains("id=1"));
+        assertTrue(s.contains("fullName='Alice'"));
+        assertTrue(s.contains("dateBirth=2000-01-01"));
+        assertTrue(s.contains(g.toString()));
     }
 
     @Test
-    void noArgCtor_setters_getters_toString() {
-        Student s = new Student();
-        Group g = new Group(GroupName.MSIR);
+    public void setters_updateFields() {
+        Student st = new Student(2, "Bob", LocalDate.of(1999, 2, 2), new Group(GroupName.MSIA));
 
-        s.setId(1);
-        s.setFullName("Bob");
-        s.setDateBirth(LocalDate.of(2001, 5, 6));
-        s.setGroup(g);
+        st.setFullName("Bobby");
+        st.setDateBirth(LocalDate.of(1998, 12, 31));
+        Group g2 = new Group(GroupName.MSIR);
+        st.setGroup(g2);
 
-        assertEquals(1, s.getId());
-        assertEquals("Bob", s.getFullName());
-        assertEquals(LocalDate.of(2001, 5, 6), s.getDateBirth());
-        assertSame(g, s.getGroup());
+        assertEquals("Bobby", st.getFullName());
+        assertEquals(LocalDate.of(1998, 12, 31), st.getDateBirth());
+        assertSame(g2, st.getGroup());
 
-        String t = s.toString();
-        assertTrue(t.contains("id=1"));
-        assertTrue(t.contains("fullName='Bob'"));
-        assertTrue(t.contains("dateBirth=2001-05-06"));
-        assertTrue(t.contains("group=" + g.toString()));
+        String s = st.toString();
+        assertTrue(s.contains("fullName='Bobby'"));
+        assertTrue(s.contains("1998-12-31"));
+        assertTrue(s.contains(g2.toString()));
     }
 
     @Test
-    void copyCtor_shallowCopy_semantics() {
-        Group g1 = new Group(GroupName.MIAD);
-        Student original = new Student(42, "Carol", LocalDate.of(1998, 3, 4), g1);
+    public void copyCtor_shallowCopy() {
+        Group g = new Group(GroupName.MIAD);
+        Student original = new Student(3, "Carol", LocalDate.of(1998, 3, 3), g);
 
         Student copy = new Student(original);
 
         assertNotSame(original, copy);
-
         assertEquals(original.getId(), copy.getId());
         assertEquals(original.getFullName(), copy.getFullName());
         assertEquals(original.getDateBirth(), copy.getDateBirth());
         assertSame(original.getGroup(), copy.getGroup()); 
-        
-        Group g2 = new Group(GroupName.MSIA);
+
         original.setFullName("Caroline");
-        original.setDateBirth(LocalDate.of(1999, 7, 8));
-        original.setGroup(g2);
+        original.setDateBirth(LocalDate.of(1997, 7, 7));
+        Group newGroup = new Group(GroupName.MSIA);
+        original.setGroup(newGroup);
 
         assertEquals("Caroline", original.getFullName());
-        assertEquals(LocalDate.of(1999, 7, 8), original.getDateBirth());
-        assertSame(g2, original.getGroup());
+        assertEquals(LocalDate.of(1997, 7, 7), original.getDateBirth());
+        assertSame(newGroup, original.getGroup());
 
         assertEquals("Carol", copy.getFullName());
-        assertEquals(LocalDate.of(1998, 3, 4), copy.getDateBirth());
-        assertNotSame(original.getGroup(), copy.getGroup());
+        assertEquals(LocalDate.of(1998, 3, 3), copy.getDateBirth());
+        assertSame(g, copy.getGroup());
     }
 }
